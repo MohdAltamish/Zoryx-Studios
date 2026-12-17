@@ -1,0 +1,133 @@
+import type { Config } from 'tailwindcss';
+
+const config: Config = {
+  content: ['./src/**/*.{ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        accent: 'var(--accent)',
+        'accent-foreground': 'var(--accent-foreground)',
+        'on-accent': 'var(--on-accent)',
+        focus: 'var(--focus)',
+        background: 'var(--background)',
+        foreground: 'var(--foreground)',
+        primary: {
+          DEFAULT: 'var(--primary)',
+          foreground: 'var(--primary-foreground)',
+        },
+        secondary: {
+          DEFAULT: 'var(--secondary)',
+          foreground: 'var(--secondary-foreground)',
+        },
+        destructive: {
+          DEFAULT: 'var(--destructive)',
+          foreground: 'var(--destructive-foreground)',
+        },
+        muted: {
+          DEFAULT: 'var(--muted)',
+          foreground: 'var(--muted-foreground)',
+        },
+        input: 'var(--input)',
+        ring: 'var(--ring)',
+        'accent-on-light': 'var(--accent-on-light)',
+        'accent-on-dark': 'var(--accent-on-dark)',
+
+        'light-primary': 'var(--light-primary)',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': 'var(--light-secondary)',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': 'var(--light-surface)',
+        'light-on-surface': 'var(--light-primary)',
+        'light-surface-variant': 'var(--light-surface-variant)',
+        'light-on-surface-variant': 'var(--light-secondary)',
+        'light-surface-container': 'var(--light-surface-container)',
+        'light-muted': 'var(--light-muted)',
+        'light-muted-strong': 'var(--light-muted-strong)',
+        'light-outline': 'var(--light-outline)',
+        'field-border-light': 'var(--field-border-light)',
+
+        'dark-primary': 'var(--dark-primary)',
+        'dark-on-primary': '#0B0B0B',
+        'dark-secondary': 'var(--dark-secondary)',
+        'dark-on-secondary': '#0B0B0B',
+        'dark-surface': 'var(--dark-surface)',
+        'dark-on-surface': 'var(--dark-primary)',
+        'dark-surface-variant': 'var(--dark-surface-variant)',
+        'dark-on-surface-variant': 'var(--dark-secondary)',
+        'dark-surface-container': 'var(--dark-surface-container)',
+        'dark-muted': 'var(--dark-muted)',
+        'dark-outline': 'var(--dark-outline)',
+        'field-border-dark': 'var(--field-border-dark)',
+      },
+      borderRadius: {
+        sm: '6px',
+        DEFAULT: '12px',
+        md: '16px',
+        lg: '20px',
+        full: '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '72px',
+        'section-lg': '96px',
+      },
+      fontFamily: {
+        display: ['var(--font-geist)', 'sans-serif'],
+        headline: ['var(--font-geist)', 'sans-serif'],
+        title: ['var(--font-geist)', 'sans-serif'],
+        body: ['var(--font-geist)', 'sans-serif'],
+        label: ['var(--font-geist-mono)', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['88px', { lineHeight: '94px', letterSpacing: '-3.5px', fontWeight: '500' }],
+        'display-lg-fluid': [
+          'clamp(40px, 8vw, 88px)',
+          { lineHeight: '1.07', letterSpacing: '-0.04em', fontWeight: '500' },
+        ],
+        'display-lg-mobile': [
+          '32px',
+          { lineHeight: '36px', letterSpacing: '-1.2px', fontWeight: '500' },
+        ],
+        'display-md': ['68px', { lineHeight: '72px', letterSpacing: '-2.8px', fontWeight: '500' }],
+        'display-md-mobile': [
+          '32px',
+          { lineHeight: '36px', letterSpacing: '-1px', fontWeight: '500' },
+        ],
+        'headline-lg': ['52px', { lineHeight: '56px', letterSpacing: '-2.08px', fontWeight: '500' }],
+        'headline-lg-mobile': [
+          '28px',
+          { lineHeight: '34px', letterSpacing: '-0.8px', fontWeight: '500' },
+        ],
+        'headline-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.96px', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'hover-lift': 'var(--dur-hover)',
+        'row-slide': 'var(--dur-row)',
+        'scroll-reveal': 'var(--dur-reveal)',
+        'image-zoom': 'var(--dur-zoom)',
+      },
+      transitionTimingFunction: {
+        'hover-lift': 'var(--ease)',
+        'row-slide': 'var(--ease)',
+        'scroll-reveal': 'var(--ease)',
+        'image-zoom': 'var(--ease)',
+        brand: 'var(--ease)',
+      },
+    },
+  },
+  plugins: [],
+};
+
+export default config;

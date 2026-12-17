@@ -1,0 +1,152 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"color-ground","type":"color","label":"Obsidian Ground","default":"#0B0B0B"},
+    {"id":"color-surface","type":"color","label":"Dark Surface","default":"#181818"},
+    {"id":"color-ink","type":"color","label":"Primary Ink","default":"#FFFFFF"},
+    {"id":"color-secondary","type":"color","label":"Secondary Ink","default":"#CFCFCF"},
+    {"id":"color-muted","type":"color","label":"Muted Ink","default":"#9B9B9B"},
+    {"id":"color-outline","type":"color","label":"Dark Outline","default":"#2C2C2C"},
+    {"id":"color-accent","type":"color","label":"Crimson Accent","default":"#D6282F"},
+    {"id":"font-display","type":"string","label":"Display Font","default":"Geist"},
+    {"id":"font-mono","type":"string","label":"Mono Font","default":"Geist Mono"},
+    {"id":"hero-line-1","type":"string","label":"Hero Line 1","default":"Crafted with care."},
+    {"id":"hero-line-2","type":"string","label":"Hero Line 2","default":"Delivered as promised."},
+    {"id":"hero-line-3","type":"string","label":"Hero Line 3","default":"Built for growth."},
+    {"id":"hero-sub","type":"string","label":"Hero Subcopy","default":"We design and build websites and online stores for growing businesses, then help you win customers."}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Geist";
+        src: url("assets/fonts/Geist-Regular.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "Geist";
+        src: url("assets/fonts/Geist-Medium.woff2") format("woff2");
+        font-weight: 500;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "Geist";
+        src: url("assets/fonts/Geist-SemiBold.woff2") format("woff2");
+        font-weight: 600;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "Geist Mono";
+        src: url("assets/fonts/GeistMono-Regular.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "Geist Mono";
+        src: url("assets/fonts/GeistMono-Medium.woff2") format("woff2");
+        font-weight: 500;
+        font-style: normal;
+      }
+      :root {
+        --color-ground: #0b0b0b;
+        --color-surface: #181818;
+        --color-ink: #ffffff;
+        --color-secondary: #cfcfcf;
+        --color-muted: #9b9b9b;
+        --color-outline: #2c2c2c;
+        --color-accent: #d6282f;
+        --font-display: "Geist", sans-serif;
+        --font-mono: "Geist Mono", monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-ground);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-ground);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="9.0"
+      data-fps="60"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div
+        id="hero"
+        data-composition-id="hero"
+        data-composition-src="compositions/hero.html"
+        data-start="4.60"
+        data-duration="4.40"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1"
+      ></div>
+
+      <div
+        id="preloader"
+        data-composition-id="preloader"
+        data-composition-src="compositions/preloader.html"
+        data-start="0"
+        data-duration="5.25"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 2"
+      ></div>
+
+      <div
+        id="logo-morph"
+        data-composition-id="logo-morph"
+        data-composition-src="compositions/logo-morph.html"
+        data-start="3.58"
+        data-duration="5.42"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 3"
+      ></div>
+
+      <!-- Preserved event-locked SFX mix -->
+      <audio
+        id="sfx-mix"
+        class="clip"
+        src="assets/sfx/intro_sfx.wav"
+        data-start="0"
+        data-duration="9.0"
+        data-volume="1"
+        data-track-index="3"
+      ></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
