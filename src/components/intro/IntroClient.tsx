@@ -652,6 +652,7 @@ export function IntroClient() {
       <div
         id="pre-center"
         className="absolute left-1/2 top-[48%] -translate-x-1/2 -translate-y-1/2 w-[min(1100px,94vw)] flex flex-col items-center justify-center"
+        style={{ opacity: 0 }}
       >
         <IntroIcons />
 
@@ -680,13 +681,14 @@ export function IntroClient() {
               }}
             >
               {word.split('').map((ch, idx) => (
-                <span key={`${word}-${idx}`} className="ch inline-block">
+                <span key={`${word}-${idx}`} className="ch inline-block" style={{ opacity: 0 }}>
                   {ch}
                 </span>
               ))}
               <span
                 className="ch dot-sq inline-block bg-accent self-end"
                 style={{
+                  opacity: 0,
                   width: 'calc(18px * var(--u))',
                   height: 'calc(18px * var(--u))',
                   marginLeft: 'calc(6px * var(--u))',
@@ -707,6 +709,7 @@ export function IntroClient() {
             {
               '--l': String(logoScale),
               gap: 'calc(18px * var(--l))',
+              opacity: 0,
             } as React.CSSProperties
           }
         >
@@ -721,15 +724,15 @@ export function IntroClient() {
               height: 'calc(82px * var(--l))',
             }}
           >
-            <g id="emblem-orbit" fill="#D6282F" fillRule="evenodd">
+            <g id="emblem-orbit" fill="#D6282F" fillRule="evenodd" style={{ opacity: 0 }}>
               {CANONICAL_ORBIT_PATHS.map((d, idx) => (
                 <path key={idx} d={d} />
               ))}
             </g>
-            <g id="emblem-star" fill="#FFFFFF" fillRule="evenodd">
+            <g id="emblem-star" fill="#FFFFFF" fillRule="evenodd" style={{ opacity: 0 }}>
               <path d={CANONICAL_STAR_PATH} />
             </g>
-            <g id="emblem-z" fill="#D6282F" fillRule="evenodd">
+            <g id="emblem-z" fill="#D6282F" fillRule="evenodd" style={{ opacity: 0 }}>
               <path d={CANONICAL_Z_PATH} />
             </g>
           </svg>
@@ -754,7 +757,7 @@ export function IntroClient() {
                   '-20 -730 835 860',
                 ];
                 return (
-                  <span key={idx} className="lch inline-flex items-center">
+                  <span key={idx} className="lch inline-flex items-center" style={{ opacity: 0 }}>
                     <svg
                       viewBox={vbs[idx]}
                       fill="#FFFFFF"
@@ -778,6 +781,7 @@ export function IntroClient() {
               style={{
                 width: '1.5px',
                 height: 'calc(28px * var(--l))',
+                opacity: 0,
               }}
             />
             <div
@@ -786,6 +790,7 @@ export function IntroClient() {
               style={{
                 fontSize: 'max(11px, calc(20px * var(--l)))',
                 letterSpacing: '0.24em',
+                opacity: 0,
               }}
             >
               STUDIOS

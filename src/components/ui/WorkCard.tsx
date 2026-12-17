@@ -9,19 +9,36 @@ interface WorkCardProps {
   work: WorkItem;
   priority?: boolean;
   glowIndex?: number;
+  hrefOverride?: string;
+  onSelect?: (slug: string) => void;
 }
 
 const glowClasses = ['card-glow-crimson', 'card-glow-slate', 'card-glow-ember'] as const;
 
-export function WorkCard({ work, priority = false, glowIndex = 0 }: WorkCardProps) {
+export function WorkCard({
+  work,
+  priority = false,
+  glowIndex = 0,
+  hrefOverride,
+  onSelect,
+}: WorkCardProps) {
   const avifSrcSet = `${work.imageBase}-640.avif 640w, ${work.imageBase}-960.avif 960w, ${work.imageBase}-1280.avif 1280w, ${work.imageBase}-1920.avif 1920w`;
   const webpSrcSet = `${work.imageBase}-640.webp 640w, ${work.imageBase}-960.webp 960w, ${work.imageBase}-1280.webp 1280w, ${work.imageBase}-1920.webp 1920w`;
   const sizes = '(min-width: 1024px) 31vw, (min-width: 768px) 46vw, 94vw';
   const glowClass = glowClasses[glowIndex % glowClasses.length];
+  const targetHref = hrefOverride ?? work.href;
 
   return (
     <Link
-      href={work.href}
+      href={targetHref}
+      onClick={
+        onSelect
+          ? (e) => {
+              e.preventDefault();
+              onSelect(work.slug);
+            }
+          : undefined
+      }
       className="card-dark-glow group flex flex-col h-full rounded-2xl overflow-hidden transition-[transform,border-color] duration-hover-lift ease-hover-lift hover:-translate-y-1"
     >
       <div className="relative aspect-[16/10] bg-dark-surface-variant overflow-hidden">

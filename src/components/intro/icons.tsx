@@ -7,6 +7,7 @@ export function IntroIcons() {
       <svg
         id="icon-brands"
         className="pre-icon absolute inset-0 w-full h-full"
+        style={{ opacity: 0, visibility: 'hidden' }}
         viewBox="0 0 100 100"
         fill="none"
         aria-hidden="true"
@@ -34,6 +35,7 @@ export function IntroIcons() {
       <svg
         id="icon-websites"
         className="pre-icon absolute inset-0 w-full h-full"
+        style={{ opacity: 0, visibility: 'hidden' }}
         viewBox="0 0 100 100"
         fill="none"
         aria-hidden="true"
@@ -63,6 +65,7 @@ export function IntroIcons() {
       <svg
         id="icon-stores"
         className="pre-icon absolute inset-0 w-full h-full"
+        style={{ opacity: 0, visibility: 'hidden' }}
         viewBox="0 0 100 100"
         fill="none"
         aria-hidden="true"
@@ -93,6 +96,7 @@ export function IntroIcons() {
       <svg
         id="icon-campaigns"
         className="pre-icon absolute inset-0 w-full h-full"
+        style={{ opacity: 0, visibility: 'hidden' }}
         viewBox="0 0 100 100"
         fill="none"
         aria-hidden="true"
@@ -130,6 +134,7 @@ export function IntroIcons() {
       <svg
         id="icon-growth"
         className="pre-icon absolute inset-0 w-full h-full"
+        style={{ opacity: 0, visibility: 'hidden' }}
         viewBox="0 0 100 100"
         fill="none"
         aria-hidden="true"

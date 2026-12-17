@@ -1,14 +1,16 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { features } from '@/content/site';
 import { workItems, workSectionCopy } from '@/content/work';
 import { siteContent } from '@/content/site';
 import { Section } from '@/components/layout/Section';
+import { Container } from '@/components/layout/Container';
 import { OrbitalBackdrop } from '@/components/layout/OrbitalBackdrop';
 import { DisplayHeading } from '@/components/ui/DisplayHeading';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Body } from '@/components/ui/Body';
-import { WorkShowcase } from '@/components/motion/WorkShowcase';
+import { WorkProjectsSection } from '@/components/work/WorkProjectsSection';
 import { FinalCta } from '@/components/home/FinalCta';
 import { canonicalFor } from '@/lib/seo';
 
@@ -61,20 +63,24 @@ export default function WorkPage() {
       <Section
         tone="light"
         bordered
+        contain={false}
         labelledBy="work-grid-heading"
         className="light-atmosphere-work overflow-x-clip"
       >
         <h2 id="work-grid-heading" className="sr-only">
           Concept projects
         </h2>
-        <div className="flex flex-col gap-section-sm">
-          <WorkShowcase items={workItems} priorityFirst />
-          <div className="pt-gutter-lg border-t border-light-outline">
-            <Body size="body-md" tone="light" emphasis="muted">
-              {workSectionCopy.honestyNote}
-            </Body>
-          </div>
-        </div>
+        <Suspense
+          fallback={
+            <Container className="relative z-10 py-section-sm">
+              <Body size="body-md" tone="light" emphasis="muted">
+                Loading concept projects...
+              </Body>
+            </Container>
+          }
+        >
+          <WorkProjectsSection items={workItems} honestyNote={workSectionCopy.honestyNote} />
+        </Suspense>
       </Section>
 
       <FinalCta title={siteContent.finalCta.workTitle} />
