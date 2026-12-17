@@ -5,7 +5,6 @@ import { createPortal } from 'react-dom';
 import gsap from 'gsap';
 import { INTRO_SEEN_KEY, prefersReducedMotion, shouldPlayIntro } from '@/lib/motion';
 import { trackEvent } from '@/lib/analytics';
-import { siteContent } from '@/content/site';
 import {
   CANONICAL_ORBIT_PATHS,
   CANONICAL_STAR_PATH,
@@ -13,13 +12,20 @@ import {
   ZORYX_WORDMARK_GLYPHS,
 } from '@/components/brand/paths';
 import { IntroIcons } from './icons';
-import { LiquidButton } from '@/components/ui/liquid-glass-button';
 
 const INTRO_WORDS = ['brands', 'websites', 'stores', 'campaigns', 'growth'] as const;
 
 function getIntroScale(): number {
   if (typeof window === 'undefined') return 1;
   return Math.min(1, Math.max(0.46, window.innerWidth / 1920));
+}
+
+function getLogoScale(): number {
+  if (typeof window === 'undefined') return 1;
+  const w = window.innerWidth;
+  const targetFraction = w >= 1024 ? 0.5 : w >= 640 ? 0.68 : 0.86;
+  const targetWidth = Math.min(w * targetFraction, 980);
+  return Math.max(0.54, targetWidth / 525);
 }
 
 function setBackgroundInert(inert: boolean) {
@@ -50,11 +56,10 @@ function hideServerCurtain() {
 
 export function IntroClient() {
   const [active, setActive] = useState(false);
-  const [showSkip, setShowSkip] = useState(false);
   const [uiScale, setUiScale] = useState<number>(getIntroScale);
+  const [logoScale, setLogoScale] = useState<number>(getLogoScale);
 
   const rootRef = useRef<HTMLDivElement>(null);
-  const skipRef = useRef<HTMLButtonElement>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
   const startTimeRef = useRef<number>(0);
   const finishedRef = useRef(false);
@@ -121,17 +126,16 @@ export function IntroClient() {
     }
 
     setUiScale(getIntroScale());
-    const onResize = () => setUiScale(getIntroScale());
+    setLogoScale(getLogoScale());
+    const onResize = () => {
+      setUiScale(getIntroScale());
+      setLogoScale(getLogoScale());
+    };
     window.addEventListener('resize', onResize);
 
     setActive(true);
     setBackgroundInert(true);
     startTimeRef.current = performance.now();
-
-    const skipTimer = window.setTimeout(() => {
-      setShowSkip(true);
-      requestAnimationFrame(() => skipRef.current?.focus());
-    }, 400);
 
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const onMotionChange = () => {
@@ -151,7 +155,6 @@ export function IntroClient() {
     window.addEventListener('keydown', onKeyDown);
 
     return () => {
-      window.clearTimeout(skipTimer);
       window.removeEventListener('resize', onResize);
       mq.removeEventListener('change', onMotionChange);
       window.removeEventListener('keydown', onKeyDown);
@@ -524,7 +527,7 @@ export function IntroClient() {
             const targetRect = targetEmblem.getBoundingClientRect();
 
             const targetScale =
-              emblemRect.width > 0 ? Math.max(0.28, targetRect.width / emblemRect.width) : 0.46;
+              emblemRect.width > 0 ? Math.max(0.12, targetRect.width / emblemRect.width) : 0.3;
 
             // Align emblem center in mover with navbar emblem center
             const emblemCenterX = emblemRect.left + emblemRect.width / 2;
@@ -696,107 +699,100 @@ export function IntroClient() {
       </div>
 
       {/* Logo lockup & morph stage */}
-      <div
-        id="logo-mover"
-        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center"
-        style={{ gap: 'calc(18px * var(--u))' }}
-      >
-        <svg
-          id="logo-emblem"
-          viewBox="-215 -215 430 430"
-          fill="none"
-          aria-hidden="true"
-          style={{
-            width: 'calc(82px * var(--u))',
-            height: 'calc(82px * var(--u))',
-          }}
-        >
-          <g id="emblem-orbit" fill="#D6282F" fillRule="evenodd">
-            {CANONICAL_ORBIT_PATHS.map((d, idx) => (
-              <path key={idx} d={d} />
-            ))}
-          </g>
-          <g id="emblem-star" fill="#FFFFFF" fillRule="evenodd">
-            <path d={CANONICAL_STAR_PATH} />
-          </g>
-          <g id="emblem-z" fill="#D6282F" fillRule="evenodd">
-            <path d={CANONICAL_Z_PATH} />
-          </g>
-        </svg>
-
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
         <div
-          id="logo-text-group"
-          className="flex items-center"
-          style={{ gap: 'calc(14px * var(--u))' }}
+          id="logo-mover"
+          className="pointer-events-none flex items-center justify-center whitespace-nowrap shrink-0"
+          style={
+            {
+              '--l': String(logoScale),
+              gap: 'calc(18px * var(--l))',
+            } as React.CSSProperties
+          }
         >
-          <div
-            id="logo-wordmark"
-            className="inline-flex items-center"
-            style={{ gap: 'calc(5px * var(--u))' }}
-          >
-            {ZORYX_WORDMARK_GLYPHS.map((glyph, idx) => {
-              const widths = [44.3, 57.0, 46.0, 44.9, 54.1];
-              const vbs = [
-                '-20 -730 691 860',
-                '-20 -730 878 860',
-                '-20 -730 717 860',
-                '-20 -730 701 860',
-                '-20 -730 835 860',
-              ];
-              return (
-                <span key={idx} className="lch inline-flex items-center">
-                  <svg
-                    viewBox={vbs[idx]}
-                    fill="#FFFFFF"
-                    aria-hidden="true"
-                    style={{
-                      width: `calc(${widths[idx]}px * var(--u))`,
-                      height: 'calc(62px * var(--u))',
-                    }}
-                  >
-                    <g transform="scale(1,-1)">
-                      <path d={glyph.d} />
-                    </g>
-                  </svg>
-                </span>
-              );
-            })}
-          </div>
-          <div
-            id="logo-rule"
-            className="bg-accent"
+          <svg
+            id="logo-emblem"
+            viewBox="-215 -215 430 430"
+            fill="none"
+            aria-hidden="true"
+            className="shrink-0"
             style={{
-              width: '1.5px',
-              height: 'calc(28px * var(--u))',
-            }}
-          />
-          <div
-            id="logo-descriptor"
-            className="font-label uppercase text-dark-muted"
-            style={{
-              fontSize: 'max(11px, calc(20px * var(--u)))',
-              letterSpacing: '0.24em',
+              width: 'calc(82px * var(--l))',
+              height: 'calc(82px * var(--l))',
             }}
           >
-            STUDIOS
+            <g id="emblem-orbit" fill="#D6282F" fillRule="evenodd">
+              {CANONICAL_ORBIT_PATHS.map((d, idx) => (
+                <path key={idx} d={d} />
+              ))}
+            </g>
+            <g id="emblem-star" fill="#FFFFFF" fillRule="evenodd">
+              <path d={CANONICAL_STAR_PATH} />
+            </g>
+            <g id="emblem-z" fill="#D6282F" fillRule="evenodd">
+              <path d={CANONICAL_Z_PATH} />
+            </g>
+          </svg>
+
+          <div
+            id="logo-text-group"
+            className="flex items-center whitespace-nowrap shrink-0"
+            style={{ gap: 'calc(14px * var(--l))' }}
+          >
+            <div
+              id="logo-wordmark"
+              className="inline-flex items-center"
+              style={{ gap: 'calc(5px * var(--l))' }}
+            >
+              {ZORYX_WORDMARK_GLYPHS.map((glyph, idx) => {
+                const widths = [44.3, 57.0, 46.0, 44.9, 54.1];
+                const vbs = [
+                  '-20 -730 691 860',
+                  '-20 -730 878 860',
+                  '-20 -730 717 860',
+                  '-20 -730 701 860',
+                  '-20 -730 835 860',
+                ];
+                return (
+                  <span key={idx} className="lch inline-flex items-center">
+                    <svg
+                      viewBox={vbs[idx]}
+                      fill="#FFFFFF"
+                      aria-hidden="true"
+                      style={{
+                        width: `calc(${widths[idx]}px * var(--l))`,
+                        height: 'calc(62px * var(--l))',
+                      }}
+                    >
+                      <g transform="scale(1,-1)">
+                        <path d={glyph.d} />
+                      </g>
+                    </svg>
+                  </span>
+                );
+              })}
+            </div>
+            <div
+              id="logo-rule"
+              className="bg-accent shrink-0"
+              style={{
+                width: '1.5px',
+                height: 'calc(28px * var(--l))',
+              }}
+            />
+            <div
+              id="logo-descriptor"
+              className="font-label uppercase text-dark-muted leading-none shrink-0"
+              style={{
+                fontSize: 'max(11px, calc(20px * var(--l)))',
+                letterSpacing: '0.24em',
+              }}
+            >
+              STUDIOS
+            </div>
           </div>
         </div>
       </div>
-
-      {/* Skip intro control */}
-      {showSkip ? (
-        <LiquidButton
-          ref={skipRef}
-          type="button"
-          variant="unstyled"
-          size="unstyled"
-          glassTone="dark"
-          onClick={handleSkip}
-          className="fixed bottom-gutter-lg right-gutter-lg z-[120] inline-flex items-center min-h-[44px] px-gutter-md py-gutter-sm rounded-full btn-glass-dark font-label text-label-md uppercase text-dark-primary transition-transform duration-hover-lift ease-hover-lift hover:-translate-y-0.5"
-        >
-          {siteContent.introSkip}
-        </LiquidButton>
-      ) : null}
     </div>,
     document.body,
   );

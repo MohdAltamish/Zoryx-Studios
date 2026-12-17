@@ -153,9 +153,11 @@ test.describe('Reduced Motion & Intro Gating', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
 
-    const skipBtn = page.getByRole('button', { name: 'Skip intro' });
-    await expect(skipBtn).toBeVisible({ timeout: 5000 });
-    await skipBtn.click();
+    await expect(page.getByRole('dialog', { name: 'Zoryx Studios introduction' })).toBeVisible({
+      timeout: 5000,
+    });
+    await expect(page.getByRole('button', { name: 'Skip intro' })).toHaveCount(0);
+    await page.keyboard.press('Escape');
 
     await expect(page.getByRole('dialog', { name: 'Zoryx Studios introduction' })).toHaveCount(0);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

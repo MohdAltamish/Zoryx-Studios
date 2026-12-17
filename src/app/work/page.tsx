@@ -8,7 +8,7 @@ import { OrbitalBackdrop } from '@/components/layout/OrbitalBackdrop';
 import { DisplayHeading } from '@/components/ui/DisplayHeading';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Body } from '@/components/ui/Body';
-import { WorkCard } from '@/components/ui/WorkCard';
+import { WorkShowcase } from '@/components/motion/WorkShowcase';
 import { FinalCta } from '@/components/home/FinalCta';
 import { canonicalFor } from '@/lib/seo';
 
@@ -62,17 +62,13 @@ export default function WorkPage() {
         tone="light"
         bordered
         labelledBy="work-grid-heading"
-        className="light-atmosphere-work overflow-hidden"
+        className="light-atmosphere-work overflow-x-clip"
       >
         <h2 id="work-grid-heading" className="sr-only">
           Concept projects
         </h2>
         <div className="flex flex-col gap-section-sm">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-xl items-stretch">
-            {workItems.map((work, idx) => (
-              <WorkCard key={work.slug} work={work} priority={idx === 0} glowIndex={idx} />
-            ))}
-          </div>
+          <WorkShowcase items={workItems} priorityFirst />
           <div className="pt-gutter-lg border-t border-light-outline">
             <Body size="body-md" tone="light" emphasis="muted">
               {workSectionCopy.honestyNote}
